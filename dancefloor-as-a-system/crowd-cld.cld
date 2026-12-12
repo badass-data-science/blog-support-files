@@ -1,0 +1,32 @@
+title: The Dancefloor as a System (crowd model)
+
+node: Music Intensity, #888888
+node: Transition Shock, #d9381e
+
+Music Intensity -> Felt Intensity: + steelblue
+Music Intensity -> Habituation: + delay steelblue
+Habituation -> Felt Intensity: - steelblue
+Felt Intensity -> Room Energy: + steelblue
+
+Room Energy -> Floor Pull: + steelblue
+Floor Pull -> Dancers: + steelblue
+Dancers -> Floor Pull: + steelblue
+Dancers -> Space on the Floor: - steelblue
+Space on the Floor -> Dancers: + steelblue
+
+Dancers -> Fatigue: + delay steelblue
+Music Intensity -> Fatigue: + steelblue
+Fatigue -> Room Energy: - steelblue
+Fatigue -> Dancers: - steelblue
+
+Room Energy -> Trust in the DJ: + delay steelblue
+Trust in the DJ -> Room Energy: + steelblue
+Trust in the DJ -> Floor Pull: + steelblue
+Transition Shock -> Trust in the DJ: - steelblue
+Transition Shock -> Room Energy: - steelblue
+
+loop Social Proof: Dancers, Floor Pull
+loop Crowding Out: Dancers, Space on the Floor
+loop Exhaustion: Dancers, Fatigue
+loop Burnout: Room Energy, Floor Pull, Dancers, Fatigue
+loop Trust: Room Energy, Trust in the DJ
